@@ -38,9 +38,9 @@ export default function ExperienceSection({ summary, items, highlights }) {
           <SectionHeading eyebrow={summary.eyebrow} title={summary.title} description={summary.text} />
         </Reveal>
 
-        <div className="mt-5 grid gap-4 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-          <Reveal className="rounded-[1.75rem] border border-slate-700/70 bg-ink-850/82 p-5 shadow-[0_18px_50px_rgba(0,0,0,0.16)] sm:p-6 lg:max-h-[calc(100svh-var(--header-offset)-14rem)] lg:overflow-y-auto">
-            <div className="relative pl-5">
+        <div className="mt-5 grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
+          <Reveal className="rounded-[1.75rem] border border-slate-700/70 bg-ink-850/82 p-5 shadow-[0_18px_50px_rgba(0,0,0,0.16)] sm:p-6">
+            <div className="relative space-y-3 pl-5">
               <span
                 aria-hidden="true"
                 className="absolute left-2 top-2 bottom-2 w-px bg-gradient-to-b from-transparent via-skyglow-400/60 to-transparent"
@@ -49,21 +49,23 @@ export default function ExperienceSection({ summary, items, highlights }) {
               {items.map((item) => (
                 <article
                   key={item.title}
-                  className="relative rounded-[1.45rem] border border-slate-700/70 bg-ink-900/75 p-5 pl-6 shadow-[0_16px_40px_rgba(0,0,0,0.14)]"
+                  className="relative rounded-[1.45rem] border border-slate-700/70 bg-ink-900/75 p-4 pl-5 shadow-[0_16px_40px_rgba(0,0,0,0.14)]"
                 >
-                  <span className="absolute left-[-0.35rem] top-6 size-2.5 rounded-full bg-skyglow-500 shadow-[0_0_0_6px_rgba(94,124,255,0.12)]" />
-                  <p className="text-xs font-semibold uppercase tracking-[0.3em] text-skyglow-400">
-                    {item.period}
-                  </p>
-                  <h3 className="mt-2 font-display text-2xl tracking-tight text-slate-100">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-sm font-medium text-slate-300">{item.role}</p>
+                  <span className="absolute left-[-0.35rem] top-5 size-2.5 rounded-full bg-skyglow-500 shadow-[0_0_0_6px_rgba(94,124,255,0.12)]" />
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                    <h3 className="font-display text-xl tracking-tight text-slate-100">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs font-semibold uppercase tracking-[0.3em] text-skyglow-400">
+                      {item.period}
+                    </p>
+                  </div>
+                  <p className="mt-0.5 text-sm font-medium text-slate-300">{item.role}</p>
 
-                  <ul className="mt-4 space-y-2 text-sm leading-7 text-slate-300">
+                  <ul className="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-1 text-sm leading-5 text-slate-300 lg:grid-cols-2">
                     {item.bullets.map((bullet) => (
                       <li key={bullet} className="flex gap-2">
-                        <span className="mt-2 size-1.5 rounded-full bg-skyglow-500" aria-hidden="true" />
+                        <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-skyglow-500" aria-hidden="true" />
                         <span>{bullet}</span>
                       </li>
                     ))}
