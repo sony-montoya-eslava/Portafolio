@@ -38,8 +38,8 @@ export default function ExperienceSection({ summary, items, highlights }) {
           <SectionHeading eyebrow={summary.eyebrow} title={summary.title} description={summary.text} />
         </Reveal>
 
-        <div className="mt-5 grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
-          <Reveal className="rounded-[1.75rem] border border-slate-700/70 bg-ink-850/82 p-5 shadow-[0_18px_50px_rgba(0,0,0,0.16)] sm:p-6">
+        <div className="mt-5 grid gap-4 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+          <Reveal className="rounded-[1.75rem] border border-slate-700/70 bg-ink-850/82 p-5 shadow-[0_18px_50px_rgba(0,0,0,0.16)] sm:p-6 lg:max-h-[calc(100svh-var(--header-offset)-14rem)] lg:overflow-y-auto">
             <div className="relative pl-5">
               <span
                 aria-hidden="true"
